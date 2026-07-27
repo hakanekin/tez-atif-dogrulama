@@ -1,3 +1,5 @@
+**Türkçe** · [English](INSTALL.md)
+
 # Kurulum
 
 Bu skill iki ortamda kurulabilir: **Claude Code** (bilgisayarınızda) ve

@@ -1,3 +1,5 @@
+**Türkçe** · [English](README.en.md)
+
 # Tez Atıf Doğrulama Skill'i
 
 **Claude için akademik atıf doğrulama ve sayfa numarası tespit aracı.**
