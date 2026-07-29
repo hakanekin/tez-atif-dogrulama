@@ -25,8 +25,11 @@ python3 scripts/pdf_metin.py "Kaynaklar/.../dosya.pdf" -o cikti_klasoru/
 ```
 
 Script her sayfayı ayrı `.txt` olarak yazar (`sayfa_0001.txt` = PDF'in 1. yaprağı) ve
-`ozet.json`'a sayfa başına karakter sayısını koyar. Karakter sayıları ~0 ise PDF
-taranmış demektir → OCR gerekir:
+`ozet.json`'a sayfa başına karakter sayısının yanında OCR/metin kalite sinyallerini,
+üstbilgi-altbilgi özetini ve basılı sayfa adaylarını koyar. `metin_kalitesi` içindeki
+düşük kaliteli sayfaları ve `ocr_gerekli_olabilir` uyarısını kontrol et. Bu alanlar
+heuristic sinyallerdir; tek başına içerik doğrulaması sayılmaz. Kalite yetersizse OCR
+gerekir:
 
 ```bash
 ocrmypdf --force-ocr girdi.pdf ocrli.pdf   # yoksa: pip install ocrmypdf
@@ -73,13 +76,18 @@ durumları:
 PDF yaprak sırası ≠ basılı sayfa numarası. Eşleme şöyle yapılır:
 
 1. Bulduğun pasajın sayfa dosyasında (üstbilgi/altbilgi satırlarında — genelde ilk
-   veya son 3 satır) basılı numara görünüyorsa onu al.
+   veya son 3 satır) basılı numara görünüyorsa onu al. Önce `ozet.json` içindeki
+   `sayfa_analizleri.<pdf_sayfasi>.basili_sayfa_adaylari` alanını kontrol et.
 2. Görünmüyorsa: makalenin ilk sayfasındaki başlangıç numarasını künyeden teyit et
    (ör. dergi makalesi 217'den başlıyorsa PDF yaprak n = basılı 217+n-1) ve bu ofseti
    pasajın yaprağına uygula. Ofseti en az bir başka sayfada görünen numarayla doğrula.
 3. Hiçbir sayfada basılı numara yoksa (bazı OCR'lar üstbilgiyi kırpar): sayfayı görüntü
    olarak aç ve numarayı gözle oku. O da olmuyorsa öneriyi `dusuk-guven` işaretle ve
    dayanağını yaz.
+
+`basili_sayfa_eslemesi` alanı ardışık sayfalarda aynı ofset en az iki kez
+doğrulandığında otomatik oluşur. Düşük güvenli veya çelişkili eşlemeyi gözle
+doğrulamadan rapora taşıma.
 
 Kitaplarda ek kontrol: eldeki PDF'in baskısı, kaynakçadaki baskıyla aynı mı? (Yayın
 yılı/yayınevi iç kapaktan bakılır.) Farklıysa sayfa numarası yanıltıcıdır — rapora yaz.

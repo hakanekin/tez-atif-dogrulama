@@ -87,3 +87,46 @@ def test_cli_gecerli_cache_kullanir(tmp_path):
     assert "cache kullanıldı" in result.stdout
     updated = json.loads((outdir / "ozet.json").read_text(encoding="utf-8"))
     assert updated["cache_kullanildi"] is True
+
+
+def test_basili_sayfa_adayi_altbilgiden_cikarilir():
+    module = load_module()
+    analysis = module.analyze_page(
+        "Makale başlığı\n"
+        "Birinci paragraf satırı.\n"
+        "İkinci paragraf satırı.\n"
+        "Üçüncü paragraf satırı.\n"
+        "Dördüncü paragraf satırı.\n"
+        "Bu sayfada yeterli miktarda akademik metin bulunmaktadır.\n"
+        "217\n"
+    )
+
+    assert analysis["basili_sayfa_adaylari"] == ["217"]
+    assert analysis["aday_detaylari"][0]["konum"] == "altbilgi"
+    assert analysis["basili_sayfa_guveni"] == 0.97
+
+
+def test_ardisik_basili_sayfalardan_ofset_dogrulanir():
+    module = load_module()
+    analyses = {
+        1: module.analyze_page("Başlık\n1\n2\n3\n4\nMetin\n217"),
+        2: module.analyze_page("Başlık\n1\n2\n3\n4\nMetin\n218"),
+        3: module.analyze_page("Başlık\n1\n2\n3\n4\nMetin\n219"),
+    }
+
+    mapping = module.infer_printed_page_mapping(analyses)
+
+    assert mapping["ofset"] == 216
+    assert mapping["dogrulanan_sayfa_sayisi"] == 3
+    assert mapping["guven"] == 0.97
+
+
+def test_bozuk_karakterler_kalite_skorunu_dusurur():
+    module = load_module()
+    clean = module.page_quality(
+        "Bu akademik metin yeterli ve okunabilir bir içerik sunmaktadır."
+    )
+    corrupt = module.page_quality("��� §§§ ��� §§§")
+
+    assert clean["skor"] > corrupt["skor"]
+    assert corrupt["bozuk_karakter_orani"] > 0

@@ -144,6 +144,11 @@ translate freely.
 OCR information, engine errors, and cache key in `ozet.json`. A valid cache is reused
 when the same PDF is processed again in the same output directory.
 
+It also records per-page header/footer text, printed-page candidates, replacement
+character and suspicious-symbol ratios, a language signal, and basic table/two-column
+risk indicators. A printed-page offset is suggested from consistent consecutive
+observations and still requires visual confirmation.
+
 ```bash
 python3 scripts/pdf_metin.py source.pdf -o output/
 python3 scripts/pdf_metin.py source.pdf -o output/ --force
