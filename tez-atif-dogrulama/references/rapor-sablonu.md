@@ -13,12 +13,14 @@ Kapsam: <bölüm(ler) ve parti> · Tarih: <tarih> · Yöntem: yerel PDF içerik 
 
 ## Özet
 - Taranan atıf: N (benzersiz kaynak: M)
-- dogrulandi: n1 · kismen: n2 · bulunamadi: n3 · erisilemedi: n4 · genel-atif: n5
+- dogrulandi: n1 · kismen: n2 · bulunamadi_yeterli_tarandi: n3 · arama_yetersiz: n4
+  · erisilemedi: n5 · genel-atif: n6
 - Sayfa önerisi verilen: p (yüksek güven: p1, düşük güven: p2)
 - Kullanıcıdan beklenen kararlar: <madde madde>
 
-## 🔴 KIRMIZI — bulunamadi / yanlış atfedilen
-<Her vaka: atıf, metindeki cümle, ne arandığı, neden bulunamadığı, önerilen eylem.>
+## 🔴 KIRMIZI — bulunamadi_yeterli_tarandi / yanlış atfedilen
+<Her vaka: atıf, metindeki cümle, kullanılan arama terimleri, taranan PDF sayfa
+aralığı ve tablo/dipnot/ek kapsamı, neden yeterli tarandığı, önerilen eylem.>
 
 ## 🟠 TURUNCU — kismen + künye/tutarlılık sorunları
 <Her vaka: fark açıklaması + kanıt alıntısı + önerilen düzeltme.>
@@ -31,8 +33,9 @@ Kapsam: <bölüm(ler) ve parti> · Tarih: <tarih> · Yöntem: yerel PDF içerik 
 | # | Atıf | Konum | İddia | Kanıt alıntısı | Basılı sayfa | Güven | Not |
 |---|------|-------|-------|----------------|--------------|-------|-----|
 
-## ⚪ erisilemedi / genel-atif
-| # | Atıf | Durum | Yapılabilen | Kullanıcıya soru |
+## ⚪ arama_yetersiz / erisilemedi / genel-atif
+| # | Atıf | Durum | Arama terimleri | Taranan kapsam | Eksik kalan / kullanıcıya soru |
+|---|------|-------|-----------------|----------------|---------------------------------|
 
 ## Kaynakça çapraz kontrol
 - Metinde var, kaynakçada yok: ...
