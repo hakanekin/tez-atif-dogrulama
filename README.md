@@ -23,6 +23,10 @@ açıkça söyler.
 | **Kaynakça çapraz kontrolü** | Metinde olup kaynakçada olmayan / kaynakçada olup metinde anılmayan kaynakları listeler |
 | **Raporlama** | Tüm bulguları önem sırasına göre (kırmızı → yeşil) tek bir Markdown raporunda toplar |
 
+Kaynakça eşleştirme sonuçları `kesin`, `olasi`, `belirsiz` ve `eslesmedi` olarak
+ayrılır. DOI/ISBN ve başlık bilgileri varsa öncelikli kimlik olarak kullanılır.
+Bulanık yazar benzerliği yalnız inceleme adayı üretir; otomatik doğrulama sayılmaz.
+
 ## Ne yapmaz?
 
 - **Dosyalarınızı izinsiz değiştirmez.** Çıktısı rapordur; düzeltmeler ancak siz raporu

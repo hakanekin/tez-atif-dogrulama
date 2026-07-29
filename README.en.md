@@ -23,6 +23,11 @@ without proof: when it cannot find something, it says so.
 | **Bibliography cross-check** | Lists sources cited in the text but missing from the bibliography, and vice versa |
 | **Reporting** | Collects all findings in a single Markdown report, ordered by severity (red → green) |
 
+Reference matching reports `kesin` (exact), `olasi` (probable), `belirsiz`
+(ambiguous), and `eslesmedi` (unmatched) results. DOI/ISBN and title metadata take
+priority when available. Fuzzy author similarity only suggests review candidates
+and never counts as automatic verification.
+
 ## What it does not do
 
 - **It never modifies your files without permission.** Its output is a report;
