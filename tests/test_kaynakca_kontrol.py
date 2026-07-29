@@ -3,9 +3,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
-
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tez-atif-dogrulama" / "scripts" / "kaynakca_kontrol.py"
 
@@ -61,7 +58,6 @@ def test_ayni_yazar_ve_yil_eslesir(tmp_path):
     assert result["kaynakcada_var_metinde_yok"] == []
 
 
-@pytest.mark.xfail(reason="Yıl ekleri mevcut eşleştirmede siliniyor")
 def test_farkli_yil_ekleri_eslesmez(tmp_path):
     result = run_check(tmp_path, "2020a", "2020b")
 

@@ -34,8 +34,11 @@ def main():
     for ad in atif_dosyalari:
         d = json.load(open(ad, encoding="utf-8"))
         for a in d["atiflar"]:
-            ilk = re.split(r",|\sve\s|\s&\s|\sand\s|\svd\.|\set\sal", a["yazarlar"])[0].strip()
-            k = (slug(ilk), a["yil"].rstrip("abcde"))
+            ilk = re.split(
+                r",|\sve\s|\s&\s|\sand\s|\svd\.|\sve\sark\.?|\set\sal",
+                a["yazarlar"],
+            )[0].strip()
+            k = (slug(ilk), a["yil"])
             atif_key.setdefault(k, []).append(f"{ad}:{a['satir']} {a['ham']}")
 
     # Kaynakça girdileri: "Soyad, X. ... (Yıl)." satırları
@@ -44,7 +47,7 @@ def main():
         ln = ln.strip()
         m = re.match(r"^([^,(]{2,60}?),\s.*?\((\d{4}[a-e]?)\)", ln)
         if m and not ln.startswith(("#", ">", "|", "-", "*")):
-            kayit.append({"soyad": m.group(1).strip(), "yil": m.group(2).rstrip("abcde"),
+            kayit.append({"soyad": m.group(1).strip(), "yil": m.group(2),
                           "satir_metni": ln[:160]})
 
     kayit_keys = {(slug(k["soyad"]), k["yil"]) for k in kayit}
