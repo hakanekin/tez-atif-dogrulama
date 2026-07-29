@@ -118,7 +118,10 @@ translate freely.
     ├── references/
     │   ├── proje-yapilandirma.md    ← ★ THE ONLY FILE YOU FILL IN
     │   ├── dogrulama-proseduru.md   ← per-citation verification procedure
+    │   ├── dogrulama-kaydi.md       ← atomic claim and evidence assessment model
     │   └── rapor-sablonu.md         ← report and checkpoint templates
+    ├── schemas/
+    │   └── dogrulama-kaydi.schema.json ← machine-validatable record schema
     └── scripts/
         ├── atif_cikar.py            ← extracts in-text citations to JSON
         ├── kaynakca_kontrol.py      ← text ↔ bibliography cross-check

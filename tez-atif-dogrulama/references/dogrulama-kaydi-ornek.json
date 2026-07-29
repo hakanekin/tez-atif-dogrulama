@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "atif_id": "B2-A17",
+  "konum": {
+    "dosya": "Bolumler/Bolum_2.md",
+    "satir": 42,
+    "paragraf": 8,
+    "sayfa": null
+  },
+  "iddia": {
+    "ham_cumle": "X büyümeyi artırır ve riski azaltır (Yılmaz, 2020).",
+    "atomik_iddialar": [
+      {
+        "id": "B2-A17-C1",
+        "metin": "X büyümeyi artırır.",
+        "atiflar": ["Yılmaz, 2020"]
+      },
+      {
+        "id": "B2-A17-C2",
+        "metin": "X riski azaltır.",
+        "atiflar": ["Yılmaz, 2020"]
+      }
+    ]
+  },
+  "kaynak": {
+    "dosya": "Kaynaklar/Yilmaz-2020.pdf",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dosya_boyutu": 123456,
+    "pdf_sayfa_sayisi": 18,
+    "doi": "10.1000/example",
+    "isbn": null,
+    "baski": null,
+    "erisim_url": "https://example.org/yilmaz-2020.pdf",
+    "erisim_tarihi": "2026-07-29",
+    "metin_cikarma_motoru": "pdftotext",
+    "motor_surumu": "pdftotext 24.02.0",
+    "ocr_kullanildi": false
+  },
+  "arama": {
+    "terimler": ["growth", "risk", "performance"],
+    "taranan_pdf_sayfalari": [1, 2, 3, 4, 5, 16, 17, 18],
+    "incelenen_alanlar": ["ozet", "govde", "sonuc", "tablo"],
+    "yeterli": true,
+    "sinirlamalar": []
+  },
+  "kanitlar": [
+    {
+      "alinti": "The intervention was associated with higher growth and lower reported risk.",
+      "pdf_sayfasi": 8,
+      "basili_sayfa": "112",
+      "dogrudan": true
+    }
+  ],
+  "degerlendirme": {
+    "kapsam_uyumu": "uyumlu",
+    "yon_uyumu": "uyumlu",
+    "nedensellik_uyumu": "kismen",
+    "orneklem_uyumu": "uyumlu",
+    "zaman_uyumu": "uyumlu",
+    "nicelik_uyumu": "uygulanamaz",
+    "destek_turu": "dogrudan",
+    "aciklama": "Kaynak ilişki bildiriyor; güçlü nedensellik iddiası kurmuyor."
+  },
+  "hukum": "kismen",
+  "guven": "yuksek",
+  "notlar": [
+    "Metindeki nedensellik ifadesi yumuşatılmalı."
+  ]
+}

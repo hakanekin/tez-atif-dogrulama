@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/demirka-phd/tez-atif-dogrulama/schemas/dogrulama-kaydi.schema.json",
+  "title": "Atıf doğrulama kaydı",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "atif_id",
+    "konum",
+    "iddia",
+    "kaynak",
+    "arama",
+    "kanitlar",
+    "degerlendirme",
+    "hukum",
+    "guven"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "atif_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "konum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dosya", "satir"],
+      "properties": {
+        "dosya": {"type": "string", "minLength": 1},
+        "satir": {"type": "integer", "minimum": 1},
+        "paragraf": {"type": ["integer", "null"], "minimum": 1},
+        "sayfa": {"type": ["string", "null"]}
+      }
+    },
+    "iddia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ham_cumle", "atomik_iddialar"],
+      "properties": {
+        "ham_cumle": {"type": "string", "minLength": 1},
+        "atomik_iddialar": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "metin", "atiflar"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "metin": {"type": "string", "minLength": 1},
+              "atiflar": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1},
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "kaynak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dosya", "sha256", "dosya_boyutu", "pdf_sayfa_sayisi"],
+      "properties": {
+        "dosya": {"type": "string", "minLength": 1},
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dosya_boyutu": {"type": "integer", "minimum": 1},
+        "pdf_sayfa_sayisi": {"type": "integer", "minimum": 1},
+        "doi": {"type": ["string", "null"]},
+        "isbn": {"type": ["string", "null"]},
+        "baski": {"type": ["string", "null"]},
+        "erisim_url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "erisim_tarihi": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "metin_cikarma_motoru": {"type": ["string", "null"]},
+        "motor_surumu": {"type": ["string", "null"]},
+        "ocr_kullanildi": {"type": ["boolean", "null"]}
+      }
+    },
+    "arama": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terimler",
+        "taranan_pdf_sayfalari",
+        "incelenen_alanlar",
+        "yeterli",
+        "sinirlamalar"
+      ],
+      "properties": {
+        "terimler": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "taranan_pdf_sayfalari": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "integer", "minimum": 1},
+          "uniqueItems": true
+        },
+        "incelenen_alanlar": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "govde",
+              "ozet",
+              "giris",
+              "sonuc",
+              "tablo",
+              "sekil",
+              "dipnot",
+              "ek"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "yeterli": {"type": "boolean"},
+        "sinirlamalar": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "kanitlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alinti", "pdf_sayfasi", "basili_sayfa"],
+        "properties": {
+          "alinti": {"type": "string", "minLength": 1},
+          "pdf_sayfasi": {"type": "integer", "minimum": 1},
+          "basili_sayfa": {"type": ["string", "null"]},
+          "dogrudan": {"type": "boolean"}
+        }
+      }
+    },
+    "degerlendirme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kapsam_uyumu",
+        "yon_uyumu",
+        "nedensellik_uyumu",
+        "orneklem_uyumu",
+        "zaman_uyumu",
+        "nicelik_uyumu",
+        "destek_turu",
+        "aciklama"
+      ],
+      "properties": {
+        "kapsam_uyumu": {"$ref": "#/$defs/uyum"},
+        "yon_uyumu": {"$ref": "#/$defs/uyum"},
+        "nedensellik_uyumu": {"$ref": "#/$defs/uyum"},
+        "orneklem_uyumu": {"$ref": "#/$defs/uyum"},
+        "zaman_uyumu": {"$ref": "#/$defs/uyum"},
+        "nicelik_uyumu": {"$ref": "#/$defs/uyum"},
+        "destek_turu": {
+          "enum": ["dogrudan", "dolayli", "desteklemiyor", "degerlendirilemedi"]
+        },
+        "aciklama": {"type": "string"}
+      }
+    },
+    "hukum": {
+      "enum": [
+        "dogrulandi",
+        "kismen",
+        "bulunamadi_yeterli_tarandi",
+        "arama_yetersiz",
+        "erisilemedi",
+        "genel-atif"
+      ]
+    },
+    "guven": {
+      "enum": ["yuksek", "dusuk-guven"]
+    },
+    "notlar": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "uyum": {
+      "enum": ["uyumlu", "kismen", "uyumsuz", "uygulanamaz", "belirsiz"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "hukum": {"enum": ["dogrulandi", "kismen"]}
+        }
+      },
+      "then": {
+        "properties": {
+          "kanitlar": {"minItems": 1}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hukum": {"const": "bulunamadi_yeterli_tarandi"}
+        }
+      },
+      "then": {
+        "properties": {
+          "arama": {
+            "properties": {
+              "yeterli": {"const": true}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hukum": {"const": "arama_yetersiz"}
+        }
+      },
+      "then": {
+        "properties": {
+          "arama": {
+            "properties": {
+              "yeterli": {"const": false}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
