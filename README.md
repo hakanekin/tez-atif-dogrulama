@@ -124,7 +124,10 @@ Skill çalışır, size şuna benzer bir rapor teslim eder:
     ├── references/
     │   ├── proje-yapilandirma.md    ← ★ SİZİN DOLDURACAĞINIZ TEK DOSYA
     │   ├── dogrulama-proseduru.md   ← atıf başına doğrulama prosedürü
+    │   ├── dogrulama-kaydi.md       ← atomik iddia ve kanıt değerlendirme modeli
     │   └── rapor-sablonu.md         ← rapor ve checkpoint şablonları
+    ├── schemas/
+    │   └── dogrulama-kaydi.schema.json ← makinece doğrulanabilir kayıt şeması
     └── scripts/
         ├── atif_cikar.py            ← metinden atıfları JSON'a çıkarır
         ├── kaynakca_kontrol.py      ← metin ↔ kaynakça çapraz kontrolü

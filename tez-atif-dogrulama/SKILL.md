@@ -135,6 +135,12 @@ sayfa sayfa çıkar (gerekirse OCR) → iddiayı destekleyen pasajı ara → bas
 tespit et → hüküm ver. Ayrıntılı prosedür, arama taktikleri, OCR ve basılı-sayfa eşleme
 yöntemi: **`references/dogrulama-proseduru.md` — her partiye başlamadan önce oku.**
 
+Bir cümlede birden fazla iddia varsa önce atomik iddialara ayır ve her iddiayı onu
+desteklemesi beklenen atıflarla açıkça ilişkilendir. Arama izi, kaynak bütünlüğü ve
+iddia-kanıt değerlendirmesini `references/dogrulama-kaydi.md` kurallarına göre tut;
+makinece doğrulanabilir kayıt gerektiğinde
+`schemas/dogrulama-kaydi.schema.json` şemasını kullan.
+
 Hüküm kategorileri (başka kategori icat etme):
 
 | Kategori | Anlamı |
