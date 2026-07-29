@@ -16,14 +16,22 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 
 
-SCHEMA_VERSION = 2
-CACHE_PREFIX = "pdf-text-v2"
+SCHEMA_VERSION = 3
+CACHE_PREFIX = "pdf-text-v3"
+PAGE_NUMBER_RE = re.compile(
+    r"^(?:(?:sayfa|page)\s*)?(?P<value>\d{1,4}|[ivxlcdm]{1,8})$",
+    re.IGNORECASE,
+)
+TR_WORDS = {"ve", "bir", "bu", "ile", "için", "olarak", "olan", "da", "de"}
+EN_WORDS = {"the", "and", "of", "to", "in", "for", "with", "is", "that"}
 
 
 def file_sha256(path):
@@ -82,6 +90,155 @@ def command_version(command, *args):
         return None
     output = (result.stdout or result.stderr).strip()
     return output.splitlines()[0] if output else None
+
+
+def detect_language_signal(text):
+    words = re.findall(r"[A-Za-zÇĞİÖŞÜçğıöşü]+", text.lower())
+    tr_score = sum(word in TR_WORDS for word in words)
+    en_score = sum(word in EN_WORDS for word in words)
+    if max(tr_score, en_score) < 2 or tr_score == en_score:
+        return "belirsiz"
+    return "tr" if tr_score > en_score else "en"
+
+
+def printed_page_candidates(text):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    zones = [
+        ("ustbilgi", lines[:3]),
+        ("altbilgi", lines[-3:]),
+    ]
+    candidates = []
+    seen = set()
+    for location, zone_lines in zones:
+        for line in zone_lines:
+            match = PAGE_NUMBER_RE.match(line)
+            confidence = 0.97
+            if not match and len(line) <= 120:
+                match = re.search(
+                    r"(?:^|\s)(?P<value>\d{1,4}|[ivxlcdm]{1,8})$",
+                    line,
+                    re.IGNORECASE,
+                )
+                confidence = 0.78
+            if not match:
+                continue
+            value = match.group("value")
+            key = (value.lower(), location)
+            if key in seen:
+                continue
+            seen.add(key)
+            candidates.append({
+                "deger": value,
+                "konum": location,
+                "guven": confidence,
+            })
+    return sorted(candidates, key=lambda item: -item["guven"])
+
+
+def page_quality(text):
+    stripped = text.strip()
+    length = len(stripped)
+    if not length:
+        return {
+            "skor": 0.0,
+            "bozuk_karakter_orani": 0.0,
+            "supheli_sembol_orani": 0.0,
+            "alfabetik_karakter_orani": 0.0,
+            "dil_sinyali": "belirsiz",
+            "tablo_kaybi_riski": "belirsiz",
+            "cift_kolon_siralama_riski": "belirsiz",
+        }
+
+    replacement_ratio = stripped.count("\ufffd") / length
+    allowed_punctuation = set(".,;:!?()[]{}'\"-–—/%&+*=<>@#_")
+    suspicious = sum(
+        not char.isalnum()
+        and not char.isspace()
+        and char not in allowed_punctuation
+        for char in stripped
+    )
+    suspicious_ratio = suspicious / length
+    alpha_ratio = sum(char.isalpha() for char in stripped) / length
+    score = 1.0 - min(0.8, replacement_ratio * 20) - min(0.5, suspicious_ratio * 5)
+    if length < 20:
+        score = min(score, 0.2)
+    if alpha_ratio < 0.2:
+        score -= 0.2
+    score = round(max(0.0, min(1.0, score)), 3)
+
+    tokens = re.findall(r"\S+", stripped)
+    numeric_ratio = (
+        sum(bool(re.fullmatch(r"[-+]?[\d.,%]+", token)) for token in tokens)
+        / max(1, len(tokens))
+    )
+    lines = [line for line in text.splitlines() if line.strip()]
+    multi_space_ratio = (
+        sum(bool(re.search(r"\S\s{4,}\S", line)) for line in lines)
+        / max(1, len(lines))
+    )
+    return {
+        "skor": score,
+        "bozuk_karakter_orani": round(replacement_ratio, 4),
+        "supheli_sembol_orani": round(suspicious_ratio, 4),
+        "alfabetik_karakter_orani": round(alpha_ratio, 4),
+        "dil_sinyali": detect_language_signal(stripped),
+        "tablo_kaybi_riski": "yuksek" if numeric_ratio >= 0.3 else "dusuk",
+        "cift_kolon_siralama_riski": "olasi" if multi_space_ratio >= 0.3 else "dusuk",
+    }
+
+
+def analyze_page(text):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    candidates = printed_page_candidates(text)
+    return {
+        "karakter": len(text.strip()),
+        "basili_sayfa_adaylari": [item["deger"] for item in candidates],
+        "aday_detaylari": candidates,
+        "ustbilgi": " | ".join(lines[:3])[:240],
+        "altbilgi": " | ".join(lines[-3:])[:240],
+        "basili_sayfa_guveni": candidates[0]["guven"] if candidates else 0.0,
+        "ocr_kalitesi": page_quality(text),
+    }
+
+
+def infer_printed_page_mapping(page_analyses):
+    observations = []
+    for pdf_page, analysis in sorted(page_analyses.items()):
+        for candidate in analysis["aday_detaylari"]:
+            if candidate["guven"] < 0.75 or not candidate["deger"].isdigit():
+                continue
+            printed_page = int(candidate["deger"])
+            observations.append({
+                "pdf_sayfasi": pdf_page,
+                "basili_sayfa": printed_page,
+                "ofset": printed_page - pdf_page,
+                "guven": candidate["guven"],
+            })
+    if len(observations) < 2:
+        return None
+
+    offset, _ = Counter(item["ofset"] for item in observations).most_common(1)[0]
+    consistent_by_page = {}
+    for item in observations:
+        if item["ofset"] != offset:
+            continue
+        previous = consistent_by_page.get(item["pdf_sayfasi"])
+        if previous is None or item["guven"] > previous["guven"]:
+            consistent_by_page[item["pdf_sayfasi"]] = item
+    consistent = list(consistent_by_page.values())
+    count = len(consistent)
+    if count < 2:
+        return None
+    average_confidence = sum(item["guven"] for item in consistent) / count
+    observed_pages = len({item["pdf_sayfasi"] for item in observations})
+    coverage = count / observed_pages
+    return {
+        "ofset": offset,
+        "dogrulanan_sayfa_sayisi": count,
+        "gozlenen_sayfa_sayisi": observed_pages,
+        "guven": round(average_confidence * coverage, 3),
+        "ornekler": consistent[:5],
+    }
 
 
 def via_pdftotext(pdf, outdir):
@@ -243,14 +400,37 @@ def main():
         "cache_kullanildi": False,
         "hatalar": hatalar,
         "sayfalar": {},
+        "sayfa_analizleri": {},
     }
     bos = 0
+    quality_scores = []
     for i in range(1, n + 1):
         p = os.path.join(args.outdir, f"sayfa_{i:04d}.txt")
-        c = len(open(p, encoding="utf-8", errors="replace").read().strip()) if os.path.exists(p) else 0
-        ozet["sayfalar"][i] = c
-        bos += c < 20
-    ozet["ocr_gerekli_olabilir"] = bos > n * 0.5
+        text = (
+            open(p, encoding="utf-8", errors="replace").read()
+            if os.path.exists(p)
+            else ""
+        )
+        analysis = analyze_page(text)
+        ozet["sayfalar"][i] = analysis["karakter"]
+        ozet["sayfa_analizleri"][i] = analysis
+        quality_scores.append(analysis["ocr_kalitesi"]["skor"])
+        bos += analysis["karakter"] < 20
+    average_quality = round(sum(quality_scores) / max(1, len(quality_scores)), 3)
+    low_quality_pages = [
+        page
+        for page, analysis in ozet["sayfa_analizleri"].items()
+        if analysis["ocr_kalitesi"]["skor"] < 0.45
+    ]
+    ozet["metin_kalitesi"] = {
+        "ortalama_skor": average_quality,
+        "dusuk_kaliteli_sayfalar": low_quality_pages,
+        "bos_gorunen_sayfa_sayisi": bos,
+    }
+    ozet["basili_sayfa_eslemesi"] = infer_printed_page_mapping(
+        ozet["sayfa_analizleri"]
+    )
+    ozet["ocr_gerekli_olabilir"] = bos > n * 0.5 or average_quality < 0.45
     with open(os.path.join(args.outdir, "ozet.json"), "w", encoding="utf-8") as f:
         json.dump(ozet, f, ensure_ascii=False, indent=1)
     print(f"{n} sayfa ({motor}) → {args.outdir} · boş görünen sayfa: {bos}"

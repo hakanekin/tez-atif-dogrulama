@@ -150,6 +150,11 @@ Skill çalışır, size şuna benzer bir rapor teslim eder:
 sürümü, OCR bilgisi, motor hataları ve cache anahtarı yazar. Aynı PDF aynı çıktı
 klasöründe yeniden çalıştırıldığında geçerli cache kullanılır.
 
+Ayrıca her sayfa için üstbilgi/altbilgi, basılı sayfa adayları, bozuk karakter
+oranı, şüpheli sembol oranı, dil sinyali ve temel tablo/çift kolon riskleri
+kaydedilir. Ardışık sayfalardaki tutarlı numaralardan basılı sayfa ofseti önerilir;
+bu öneri gözle doğrulama gerektirir.
+
 ```bash
 python3 scripts/pdf_metin.py kaynak.pdf -o cikti/
 python3 scripts/pdf_metin.py kaynak.pdf -o cikti/ --force
