@@ -137,6 +137,18 @@ Skill çalışır, size şuna benzer bir rapor teslim eder:
   - veya `pip install pymupdf` (poppler yoksa)
 - Taranmış (görüntü) PDF'ler için: `pip install ocrmypdf` (isteğe bağlı)
 
+### PDF kaynak izi ve cache
+
+`pdf_metin.py`, `ozet.json` dosyasına SHA-256, dosya boyutu, kullanılan motor ve
+sürümü, OCR bilgisi, motor hataları ve cache anahtarı yazar. Aynı PDF aynı çıktı
+klasöründe yeniden çalıştırıldığında geçerli cache kullanılır.
+
+```bash
+python3 scripts/pdf_metin.py kaynak.pdf -o cikti/
+python3 scripts/pdf_metin.py kaynak.pdf -o cikti/ --force
+python3 scripts/pdf_metin.py ocrli.pdf -o cikti/ --ocr-kullanildi
+```
+
 ## Sık sorulanlar
 
 **Tez dosyalarım hangi biçimde olmalı?**

@@ -130,6 +130,18 @@ translate freely.
   - or `pip install pymupdf`
 - For scanned (image-only) PDFs: `pip install ocrmypdf` (optional)
 
+### PDF provenance and cache
+
+`pdf_metin.py` records the SHA-256 digest, file size, extraction engine and version,
+OCR information, engine errors, and cache key in `ozet.json`. A valid cache is reused
+when the same PDF is processed again in the same output directory.
+
+```bash
+python3 scripts/pdf_metin.py source.pdf -o output/
+python3 scripts/pdf_metin.py source.pdf -o output/ --force
+python3 scripts/pdf_metin.py ocr.pdf -o output/ --ocr-kullanildi
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Adapt and modify it for your own project as you wish.
