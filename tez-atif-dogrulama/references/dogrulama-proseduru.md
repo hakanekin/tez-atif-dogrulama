@@ -44,7 +44,21 @@ biçimleri dene (ör. "entrepreneur" araması "entrepreneurial"i de yakalar). İ
 bulunamazsa: (a) iddiadaki kavramın kaynak dilindeki karşılığını/eş anlamlısını
 değiştir, (b) özet/giriş/sonuç sayfalarını doğrudan oku — spesifik bulgular çoğu
 makalede abstract ve conclusion'da tekrarlanır, (c) tablo/şekil başlıklarına bak
-(sayısal iddialar çoğunlukla tablodadır). Üç turdan sonra yoksa dürüst ol: `bulunamadi`.
+(sayısal iddialar çoğunlukla tablodadır).
+
+Arama turu sayısı tek başına "kaynakta yok" hükmü vermeye yetmez. Her atıf için
+kullandığın arama terimlerini (dil ve eş anlamlı varyantlarıyla), taranan PDF sayfa
+aralığını ve ayrıca gözden geçirilen tablo, dipnot, ek veya bölüm alanlarını kaydet.
+Arama sonunda:
+
+- Tam metin güvenilir biçimde çıkarılmış, OCR kalitesi kabul edilebilir ve ilgili
+  terimlerin olası varyantları yeterli kapsamda taranmışsa
+  `bulunamadi_yeterli_tarandi`.
+- Metin çıkarımı bozuksa, OCR güvenilmezse, sayfalar eksikse veya terminoloji/kapsam
+  taraması kesin yokluk hükmü vermeye yetmiyorsa `arama_yetersiz`.
+
+İkinci kategoriyi kırmızı bayrak gibi sunma; kullanıcıya hangi ek dosya, OCR işlemi
+veya arama bilgisinin gerekli olduğunu açıkça söyle.
 
 Pasajı bulunca **iddiayla gerçekten uyuşuyor mu** diye eleştirel oku. Tipik `kismen`
 durumları:
@@ -75,13 +89,15 @@ yılı/yayınevi iç kapaktan bakılır.) Farklıysa sayfa numarası yanıltıc�
 Her atıf için şu alanları doldur (rapor şablonundaki tablo satırı):
 
 `atıf` · `metindeki konum (bölüm + satır)` · `iddia özeti (≤15 kelime)` · `hüküm
-(dogrulandi/kismen/bulunamadi/erisilemedi/genel-atif)` · `kanıt alıntısı (kaynaktan
-birebir, 5–40 kelime, kaynak dilinde bırak)` · `basılı sayfa önerisi`
-· `güven (yüksek/dusuk-guven)` · `not`.
+(dogrulandi/kismen/bulunamadi_yeterli_tarandi/arama_yetersiz/erisilemedi/genel-atif)`
+· `kanıt alıntısı (kaynaktan birebir, 5–40 kelime, kaynak dilinde bırak)`
+· `basılı sayfa önerisi` · `arama terimleri` · `taranan kapsam`
+· `arama yeterliliği` · `güven (yüksek/dusuk-guven)` · `not`.
 
-Kanıt alıntısı kuralı pazarlıksızdır: alıntı, çıkardığın sayfa metninden kopyalanır —
-klavyeden "hatırlayarak" yazılmaz. Alıntının geçtiği `sayfa_XXXX.txt` dosyasını hükümden
-önce fiilen görmüş olmalısın.
+`dogrulandi` ve `kismen` için kanıt alıntısı kuralı pazarlıksızdır: alıntı, çıkardığın
+sayfa metninden kopyalanır — klavyeden "hatırlayarak" yazılmaz. Alıntının geçtiği
+`sayfa_XXXX.txt` dosyasını hükümden önce fiilen görmüş olmalısın. Bulunamama
+hükümlerinde alıntı yerine tekrar üretilebilir arama izi zorunludur.
 
 ## 6. Verimlilik notları
 
