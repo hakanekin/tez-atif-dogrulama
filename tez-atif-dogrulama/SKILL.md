@@ -98,8 +98,11 @@ python3 scripts/kaynakca_kontrol.py atiflar.json "<kaynakça dosyası>" -o kayna
 bağlaçlarını, "vd.", "ve diğerleri" ve "et al." kısaltmalarını tanır) satır numarası ve
 cümle bağlamıyla JSON'a döker. `kaynakca_kontrol.py` iki yönlü çapraz kontrol yapar:
 metinde olup kaynakçada olmayanlar, kaynakçada olup metinde hiç anılmayanlar, yıl/yazım
-tutarsızlıkları. Script çıktısını gözden geçir: yakaladığı şüpheli/ayrıştırılamayan
-satırları (`uyarilar` alanı) elle kontrol et — script yardımcıdır, sorumluluk sende.
+tutarsızlıkları. Eşleşmeleri `kesin`, `olasi`, `belirsiz` ve `eslesmedi` olarak ayırır;
+bulanık eşleşmeleri yalnız inceleme adayı olarak sunar. `olasi`, `belirsiz` ve bulanık
+adayları içerik doğrulaması yapılmış kaynak sayma. Script çıktısını gözden geçir:
+yakaladığı şüpheli/ayrıştırılamayan satırları (`uyarilar` alanı) elle kontrol et —
+script yardımcıdır, sorumluluk sende.
 
 Metin `.docx` ise: önce Markdown'a çevirip (pandoc veya docx skill'i) script'i çeviri
 üzerinde çalıştır; satır numaralarının çeviriye ait olduğunu raporda belirt.
