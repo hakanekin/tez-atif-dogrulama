@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ad": "Sentetik doğrulama benchmark iskeleti",
+  "uyari": "Bu veri gerçek akademik doğruluk sonucu değildir; skorlayıcıyı ve sınıf dağılımını test eder.",
+  "gruplar": [
+    {
+      "id_on_eki": "D",
+      "adet": 50,
+      "beklenen_hukum": "dogrulandi",
+      "kaynak_eslesmesi_bekleniyor": true,
+      "basili_sayfa_baslangici": 1
+    },
+    {
+      "id_on_eki": "K",
+      "adet": 20,
+      "beklenen_hukum": "kismen",
+      "kaynak_eslesmesi_bekleniyor": true,
+      "basili_sayfa_baslangici": 51
+    },
+    {
+      "id_on_eki": "Y",
+      "adet": 20,
+      "beklenen_hukum": "bulunamadi_yeterli_tarandi",
+      "kaynak_eslesmesi_bekleniyor": true,
+      "basili_sayfa_baslangici": 71
+    },
+    {
+      "id_on_eki": "E",
+      "adet": 10,
+      "beklenen_hukum": "erisilemedi",
+      "kaynak_eslesmesi_bekleniyor": false,
+      "basili_sayfa_baslangici": null
+    }
+  ]
+}

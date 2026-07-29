@@ -170,3 +170,7 @@ python -m pytest
 
 Known parser gaps are documented as `xfail` tests. A fix should remove the
 corresponding `xfail` mark and turn the case into a permanent regression test.
+
+See [`benchmarks/README.md`](benchmarks/README.md) for the benchmark data format
+and metric command. The bundled synthetic fixture tests the harness only and is
+not a measured academic-accuracy result.

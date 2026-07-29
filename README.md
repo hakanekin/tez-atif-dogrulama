@@ -194,3 +194,7 @@ python -m pytest
 Bilinen ancak henüz düzeltilmemiş ayrıştırıcı vakaları `xfail` olarak belgelenir.
 Bir düzeltme PR'ında ilgili `xfail` işareti kaldırılarak kalıcı regresyon testine
 dönüştürülmelidir.
+
+Benchmark veri biçimi ve metrik hesaplama komutu için
+[`benchmarks/README.md`](benchmarks/README.md) dosyasına bakın. Depodaki sentetik
+fixture yalnız altyapıyı sınar; ölçülmüş akademik doğruluk sonucu değildir.
