@@ -93,8 +93,7 @@ def test_desteklenen_atif_ornekleri(tmp_path):
         ),
     ],
 )
-@pytest.mark.xfail(reason="Bilinen ayrıştırıcı kapsamı; takip issue'sunda düzeltilecek")
-def test_bilinen_atif_bosluklari(tmp_path, text, expected):
+def test_atif_varyantlari(tmp_path, text, expected):
     result = run_extractor(tmp_path, text)
     actual = [
         (item["yazarlar"], item["yil"], item["sayfa"])
@@ -114,3 +113,10 @@ def test_cli_yardimi():
 
     assert result.returncode == 0
     assert "usage:" in result.stdout
+
+
+def test_yil_iceren_siradan_parantez_atif_sayilmaz(tmp_path):
+    result = run_extractor(tmp_path, "Bu açıklama yalnız bağlam içindir (Bu çalışma, 2020).")
+
+    assert result["atiflar"] == []
+    assert len(result["uyarilar"]) == 1
