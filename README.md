@@ -152,3 +152,16 @@ danışman veya jüri değildir.
 ## Lisans
 
 MIT — bkz. [LICENSE](LICENSE). Kendi projenize uyarlayıp değiştirebilirsiniz.
+
+## Geliştirme ve test
+
+Test bağımlılıklarını kurup testleri çalıştırmak için:
+
+```bash
+python -m pip install -e ".[test]"
+python -m pytest
+```
+
+Bilinen ancak henüz düzeltilmemiş ayrıştırıcı vakaları `xfail` olarak belgelenir.
+Bir düzeltme PR'ında ilgili `xfail` işareti kaldırılarak kalıcı regresyon testine
+dönüştürülmelidir.

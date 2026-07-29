@@ -128,3 +128,15 @@ translate freely.
 ## License
 
 MIT — see [LICENSE](LICENSE). Adapt and modify it for your own project as you wish.
+
+## Development and testing
+
+Install the test dependencies and run the suite with:
+
+```bash
+python -m pip install -e ".[test]"
+python -m pytest
+```
+
+Known parser gaps are documented as `xfail` tests. A fix should remove the
+corresponding `xfail` mark and turn the case into a permanent regression test.
